@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pira em Contas | Gastos e impostos de Piracicaba</title>
+<meta name="description" content="Relógio fiscal independente de Piracicaba. Confira as estimativas de gastos e impostos e consulte os relatórios oficiais do município.">
+<link rel="icon" href="logo.svg"><link rel="preload" as="font" href="Inter_700Bold.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 12 3-4m3-2 2-2"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M19 9V6H5a2 2 0 0 1 0-4h12v4M3 4v15q0 2 2 2h14v-5"/><rect x="13" y="10" width="8" height="6" rx="2"/><path d="M16 13h.1"/></symbol>
+<symbol id="coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v5c0 2 4 3 7 3m7-8v3M2 11v5c0 2 4 3 7 3"/><circle cx="16" cy="15.5" r="6"/><path d="M16 13.5v4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6q-2 0-2 2v16q0 2 2 2h12q2 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+</svg>
+<header id="inicio"><div class="wrap top">
+<a class="brand" href="#inicio"><img alt="" width="42" height="38" src="logo.svg"><span>Pira<span> em Contas</span></span></a>
+<nav><a href="#inicio" class="active">Visão geral</a><a href="#oficiais">Dados oficiais</a><button data-modal="method">Metodologia</button></nav>
+<button class="export" id="csv" title="Baixar os dados oficiais e as projeções em CSV"><svg><use href="#download"/></svg>Baixar CSV</button>
+</div></header>
+<main>
+<div class="hero"><div class="scenery"></div>
+<div class="wrap intro">
+<div class="status"><span class="pulse"></span><b id="live">Estimativa em tempo real</b><span class="separator"></span><span id="clock"></span><button id="stop" aria-label="Pausar contadores" title="Pausar contadores"><svg><use href="#pause"/></svg></button></div>
+<h1>Relógio fiscal de Piracicaba</h1>
+<p>Acompanhe os gastos públicos e a arrecadação de impostos da cidade.</p>
+<div class="period" role="group" aria-label="Período dos contadores"><button aria-pressed="true" data-period="year">Este ano</button><button aria-pressed="false" data-period="month">Este mês</button><button aria-pressed="false" data-period="day">Hoje</button><button aria-pressed="false" data-period="session">Desde que entrei</button></div>
+</div></div>
+<div class="wrap body">
+<section class="cards" aria-label="Contadores de Piracicaba">
+<article class="card counter expense">
+<div class="cardtop"><span class="icon"><svg><use href="#wallet"/></svg></span><h2>Gastos públicos</h2><button data-modal="expenses" class="info" aria-label="O que entra nos gastos?"><svg><use href="#info"/></svg></button></div>
+<div class="amount" role="timer" aria-label="Gastos estimados em reais"><small>R$</small> <span id="whole0"></span><span id="cent0" class="cents"></span></div>
+<div class="speed"><svg><use href="#timer"/></svg><strong id="rate0"></strong> por segundo</div>
+<div class="waves" aria-hidden="true"></div>
+</article>
+<article class="card counter tax">
+<div class="cardtop"><span class="icon"><svg><use href="#coins"/></svg></span><h2>Impostos arrecadados</h2><button data-modal="taxes" class="info" aria-label="Quais impostos entram na conta?"><svg><use href="#info"/></svg></button></div>
+<div class="amount" role="timer" aria-label="Impostos estimados em reais"><small>R$</small> <span id="whole1"></span><span id="cent1" class="cents"></span></div>
+<div class="speed"><svg><use href="#timer"/></svg><strong id="rate1"></strong> por segundo</div>
+<div class="waves" aria-hidden="true"></div>
+</article></section>
+<div class="note"><svg><use href="#info"/></svg><span id="note">Base oficial até junho de 2026.</span> <button data-modal="method">Como calculamos?</button></div>
+<section class="panels">
+<article class="card plot">
+<div class="row"><h2>Evolução em 2026</h2><div class="select"><select id="mode" aria-label="Forma de exibição do gráfico"><option value="period">Por bimestre</option><option value="sum">Acumulado</option></select></div></div>
+<div class="legend"><span><i></i>Gastos</span><span><i></i>Impostos</span><span><i></i>Projeção</span></div>
+<div id="chart"></div>
+</article>
+<article class="card pie">
+<div class="row"><h2>Impostos por tipo</h2><button data-modal="taxes" aria-label="Detalhar impostos" class="info"><svg><use href="#info"/></svg></button></div>
+<p>Janeiro a junho de 2026</p>
+<div class="composition"><div class="circle"><svg id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg><div><span id="pieLabel">Total</span><b id="pieValue"></b></div></div>
+<div id="parts"></div></div>
+</article>
+</section>
+<section id="oficiais" class="card official">
+<div class="row"><h2>Dados oficiais</h2><div class="select"><select aria-label="Período dos dados oficiais" id="cut"><option value="3">Jan a jun de 2026</option><option value="2">Jan a abr de 2026</option><option value="1">Jan a fev de 2026</option></select></div></div>
+<p>Valores acumulados publicados pela Prefeitura de Piracicaba no Relatório Resumido da Execução Orçamentária (RREO).</p>
+<div id="records"></div>
+<div class="source"><span id="share"></span><a target="_blank" rel="noopener" id="report"><svg><use href="#doc"/></svg>Consultar relatório (PDF)</a></div>
+</section>
+<footer><span>Pira em Contas · Projeto independente</span><button data-modal="method">Fontes e metodologia</button></footer>
+</div></main>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button id="dismiss" aria-label="Fechar"><svg><use href="#close"/></svg></button></div><div id="content"></div></dialog>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>
